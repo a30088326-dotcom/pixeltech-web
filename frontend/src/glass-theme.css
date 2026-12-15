@@ -1,0 +1,352 @@
+/* Edit Glass Theme */
+
+:root {
+  --glass-navy: #0a1838;
+  --glass-ice: #a5ebff;
+  --glass-rim: #b9d8ffad;
+  --glass-seam: inset 0 1px 0 #e4f0ff9c, inset 0 -1px 2px #78bcff52;
+
+  /* Edit Dark and Light Glass Backgrounds */
+
+  --glass-band-light:
+    radial-gradient(ellipse at 114% 141%, transparent 57%, #c9e8ff93 58%, #e1f4ff68 59%, transparent 62%),
+    radial-gradient(ellipse at 87% 5%, #d4e8ffad, transparent 50%),
+    linear-gradient(112deg, #95b4db, #aec8e7 56%, #90b3df);
+  --glass-band-dark:
+    radial-gradient(ellipse at 90% 50%, #2864b68c, transparent 52%),
+    radial-gradient(ellipse at 3% 85%, #1d4a8270, transparent 46%),
+    linear-gradient(120deg, #091838, #102e62);
+}
+
+/* Edit Whole Website Frame */
+
+:root {
+  --glass-page-gutter: clamp(0.3rem, 0.75vw, 0.85rem);
+  --glass-section-gutter: clamp(0.55rem, 1.55vw, 1.55rem);
+  --glass-frame-radius: clamp(1.2rem, 3vw, 2.3rem);
+  background: linear-gradient(90deg, #07142e, #16325c 50%, #07142e);
+}
+
+.site-frame {
+  margin: var(--glass-page-gutter);
+  border: 1px solid var(--glass-rim);
+  border-radius: var(--glass-frame-radius);
+  background: var(--glass-navy);
+  box-shadow: 0 0 0 1px #cce9ff24, 0 0 2rem #539dff3d;
+}
+
+.site-frame > .site-header {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.site-frame > .site-footer {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+/* Edit Section Frame Width */
+
+.site-frame .header-inner,
+.site-frame .hero-inner,
+.site-frame .featured-software-intro > .container,
+.site-frame .featured-product-inner,
+.site-frame .feedback-inner,
+.site-frame .contact-inner,
+.site-frame .about > .container,
+.site-frame .footer-inner {
+  width: calc(100% - 2 * var(--glass-section-gutter));
+}
+
+/* Edit Floating WhatsApp Position */
+
+.site-frame .whatsapp-button {
+  right: max(env(safe-area-inset-right), calc(var(--glass-page-gutter) + 1rem));
+}
+
+/* Edit Glass Header */
+
+.site-header {
+  padding-top: 0.45rem;
+  background: linear-gradient(110deg, #0b193a, #12366c 85%, #081b40);
+}
+
+.site-header .header-inner {
+  padding-inline: clamp(0.85rem, 3.5vw, 3.2rem);
+  border: 1px solid var(--glass-rim);
+  border-radius: 1.3rem;
+  background:
+    radial-gradient(ellipse at 24% 0%, #8bbcff39, transparent 52%),
+    linear-gradient(180deg, #22406bcc, #0c2145cc 58%, #244774bf);
+  box-shadow: var(--glass-seam), inset 0 0 0.9rem #9cc8ff40;
+  backdrop-filter: blur(16px);
+}
+
+.site-header .brand-logo {
+  filter: drop-shadow(0 0 1px #c9eaffb8);
+}
+
+.site-nav a[aria-current="location"]::after {
+  background: var(--glass-ice);
+  box-shadow: 0 0 0.55rem #4eb5ffed;
+}
+
+/* Edit Glass Hero Colours */
+
+.hero {
+  padding-block: 1.05rem 1rem;
+  background:
+    radial-gradient(ellipse at 89% 40%, #3169b5 0%, #13326380 37%, transparent 68%),
+    radial-gradient(ellipse at 3% 78%, #24528b 0%, transparent 37%),
+    var(--glass-navy);
+}
+
+.hero .hero-inner {
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.82fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  min-height: clamp(20rem, 24vw, 24rem);
+  padding: clamp(1rem, 2.3vw, 2.1rem) clamp(1.1rem, 5.2vw, 5rem);
+  border: 1px solid #7caeff63;
+  border-radius: clamp(1.2rem, 3vw, 2.3rem);
+  background:
+    radial-gradient(ellipse at 83% 87%, #3b95ff46, transparent 36%),
+    linear-gradient(112deg, #0e2444e8, #0b1b3de8 49%, #15366657);
+  box-shadow: inset 0 1px 0 #a8d1ff40, inset 0 -1px 0 #5c9bff38;
+}
+
+/* Edit Hero Text Colour */
+
+.hero :is(h1, h1 span, .hero-description, .hero-label, .button) {
+  color: #fff;
+}
+
+.hero h1 {
+  font-size: clamp(2.15rem, 4.08vw, 4.15rem);
+  text-wrap: balance;
+}
+
+.hero .hero-label {
+  border: 1px solid #9ecbff88;
+  background: linear-gradient(145deg, #467fcb66, #1944779c);
+  box-shadow: var(--glass-seam);
+}
+
+/* Edit Primary Glass Buttons */
+
+:is(.hero, .feedback, .contact) .button-primary {
+  border-radius: 0.7rem;
+  border-color: #83d7ff;
+  background: linear-gradient(180deg, #0878ff, #004dd4 62%, #0568ec);
+  box-shadow: var(--glass-seam), inset 0 0 0.75rem #84d7ff70, 0 0 1rem #1286ffd9;
+}
+
+:is(.hero, .feedback, .contact) .button-primary:hover {
+  background: linear-gradient(180deg, #0868ee, #0043b7);
+}
+
+/* Edit Secondary Glass Buttons */
+
+.hero .button-outline,
+.feedback .feedback-autoplay {
+  border-color: #9ec4f0ad;
+  background: linear-gradient(180deg, #90baff4f, #294b795f 60%, #668db56e);
+  box-shadow: var(--glass-seam), inset 0 0 0.6rem #b4d8ff3d;
+}
+
+.hero .button-outline:hover,
+.feedback .feedback-autoplay:hover {
+  background: linear-gradient(180deg, #90baff73, #315c91a6);
+}
+
+/* Edit Sapphire Glass Orb Size */
+
+.hero .hero-orb {
+  width: min(100%, 31rem);
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-radius: 0;
+}
+
+.hero-orb::before { content: none; }
+
+.hero-orb-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 1rem #4c9aff68);
+}
+
+/* Edit Glass Section Backgrounds */
+
+.featured-software-intro,
+.featured-product:nth-child(even),
+.contact,
+.site-footer {
+  --glass-panel-fill:
+    radial-gradient(ellipse at 12% 0%, #eef8ff92, transparent 58%),
+    linear-gradient(145deg, #c8def1c9, #b3d0eb8c 52%, #d5eaffc7);
+  --glass-panel-edge: #e5f4ffcf;
+  --glass-panel-depth: 0 0.65rem 1.7rem #1c43782b;
+
+  border-block-start: 1px solid #c9e5ff;
+  background: var(--glass-band-light);
+}
+
+.featured-product:nth-child(odd),
+.feedback,
+.about {
+  --glass-panel-fill:
+    radial-gradient(ellipse at 95% 0%, #477bc169, transparent 67%),
+    linear-gradient(142deg, #214472bc, #0d2349d9 62%, #20477eac);
+  --glass-panel-edge: #92bcf792;
+  --glass-panel-depth: 0 0.65rem 1.8rem #05112861;
+
+  border-block-start: 1px solid #8ebeff75;
+  background: var(--glass-band-dark);
+}
+
+/* Edit Glass Panels and Rim Highlights */
+
+.featured-software-intro > .container,
+.featured-product-inner,
+.feedback-inner,
+.feedback-card,
+.feedback-form,
+.contact-inner,
+.contact-form,
+.contact-card,
+.about > .container,
+.footer-inner {
+  border: 1px solid var(--glass-panel-edge);
+  border-radius: clamp(0.9rem, 2.1vw, 1.55rem);
+  background: var(--glass-panel-fill);
+  box-shadow: var(--glass-seam), inset 0 0 1.1rem #b9dcff2b, var(--glass-panel-depth);
+  backdrop-filter: blur(12px);
+}
+
+.featured-software-intro > .container,
+.featured-product-inner,
+.feedback-inner,
+.contact-inner,
+.about > .container {
+  padding: clamp(1.05rem, 3.1vw, 2.65rem);
+}
+
+.featured-product-inner,
+.feedback-inner,
+.contact-inner,
+.site-frame .footer-inner {
+  padding-inline: max(clamp(1.05rem, 3.1vw, 2.65rem), calc((100% - 78rem) / 2));
+}
+
+/* Edit Glass Solutions Spacing */
+
+.featured-software-intro {
+  padding-block: clamp(1rem, 2.3vw, 2rem);
+}
+
+.featured-product {
+  padding-block: clamp(1.35rem, 3vw, 2.65rem);
+}
+
+/* Edit Featured Software Text Alignment */
+
+.featured-software-intro > .container {
+  padding-block: clamp(1.8rem, 3.4vw, 3.25rem);
+  text-align: center;
+}
+
+.featured-software-intro .featured-software-label {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid #e4f4ff;
+  border-radius: 99px;
+  background: #e2f2ff73;
+  box-shadow: var(--glass-seam);
+  color: #000;
+}
+
+.featured-software-intro h2 {
+  max-width: 52rem;
+  margin-inline: auto;
+  font-size: clamp(2rem, 4.1vw, 3.6rem);
+}
+
+.featured-software-intro h2 + p {
+  max-width: 55ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+/* Edit Glass Product Frames */
+
+.featured-product .preview-frame {
+  border-color: #c9ecff;
+  background: linear-gradient(145deg, #d2edff86, #365c8e85 26%, #102647b8 72%, #69baff84);
+  box-shadow: inset 0 0 0.7rem #c6e6ffa6, 0 0 0.55rem #7ecbffa6, 0 0.85rem 1.8rem #06163680;
+}
+
+/* Edit Feedback Glass Cards */
+
+.feedback-card,
+.feedback-form {
+  background:
+    radial-gradient(ellipse at 16% 0%, #71b6ff39, transparent 67%),
+    linear-gradient(145deg, #254775f0, #11294dea);
+  box-shadow: var(--glass-seam), inset 0 0 0.95rem #6cbcff36;
+}
+
+.feedback-card figcaption {
+  border-color: #9bc8ff69;
+  color: #c4d8f1;
+}
+
+/* Edit Glass Form Fields */
+
+.feedback-form :is(input, textarea) {
+  border-color: #a1caff8f;
+  background: linear-gradient(155deg, #142f58, #193a63);
+  box-shadow: inset 0 1px 0.35rem #060e2c5e;
+}
+
+.contact-field :is(input, textarea) {
+  border-color: #5f80aa;
+  background: linear-gradient(155deg, #dcecffba, #b7d0ebbd);
+  box-shadow: inset 0 1px 0.35rem #39659638;
+}
+
+/* Edit Light Glass Footer */
+
+.site-footer {
+  padding-block: clamp(1.15rem, 2.6vw, 2.25rem);
+}
+
+.footer-bottom {
+  border-color: #6e8fba8f;
+  box-shadow: inset 0 1px 0 #f0f8ffc2;
+}
+
+/* Edit Get in Touch Label Colour */
+
+.contact .section-label {
+  color: #000;
+}
+
+/* Edit About Pixeltech-IT Heading Colour */
+
+.about .section-heading h2 {
+  color: #fff;
+}
+
+/* Edit Mobile Glass Layout */
+
+@media (max-width: 740px) {
+  .hero .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero .hero-orb {
+    width: min(100%, 21rem);
+  }
+}
+

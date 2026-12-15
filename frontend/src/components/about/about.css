@@ -1,0 +1,20 @@
+/* Edit About Style */
+
+.about {
+  padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  background: #c4d6e8;
+  text-align: center;
+}
+
+.about .section-heading {
+  margin-bottom: 0.85rem;
+}
+
+/* Edit About Description Text */
+
+.about-description {
+  max-width: 40rem;
+  margin: 0 auto;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}

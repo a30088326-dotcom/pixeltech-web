@@ -1,0 +1,132 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+@import "./components/header/header.css";
+@import "./components/hero/hero.css";
+
+/* Edit Site Style */
+
+:root {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: #102143;
+  background: #d5e1ed;
+  color-scheme: light;
+
+  /* Edit Fonts */
+
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-heading: "Outfit", sans-serif;
+
+  /* Edit Colours */
+
+  --navy: #132943;
+  --blue: #0e53ba;
+  --panel-background: #edf3f9;
+  --panel-border: #b1c3d9;
+  --panel-shadow: 0 0.25rem 0.65rem #14294312;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Edit Page Scroll Stability */
+
+html {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+}
+
+:where(button, input, textarea) {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(a, button, input, textarea):focus-visible {
+  outline: 3px solid #398df0;
+  outline-offset: 4px;
+}
+
+/* Edit Page Width */
+
+.container {
+  width: min(89%, 74rem);
+  margin-inline: auto;
+}
+
+/* Edit Section Headings */
+
+.section-heading {
+  margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+  text-align: center;
+}
+
+/* Edit Section Label Style */
+
+.section-label {
+  margin: 0 0 0.4rem;
+  color: var(--blue);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Edit Section Heading Text */
+
+.section-heading h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.875rem, 3.8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Edit Shared Buttons */
+
+.button {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.6rem 1.45rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Edit Primary Button Style */
+
+.button-primary {
+  color: white;
+  background: var(--blue);
+}
+
+.button-primary:hover {
+  background: #0a449a;
+}
+
+/* Edit Outline Button Style */
+
+.button-outline {
+  border-color: #3e5876;
+  background: #ffffff55;
+}
+
+.button-outline:hover {
+  background: #ffffff99;
+}

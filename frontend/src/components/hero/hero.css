@@ -1,0 +1,211 @@
+
+/* Edit Hero Background */
+
+.hero {
+  background:
+    radial-gradient(circle at 98% -2%, #8ab0d055 0 5.3rem, transparent 5.4rem),
+    radial-gradient(circle at -2% 102%, #8ab0d055 0 5rem, transparent 5.1rem),
+    radial-gradient(circle at 97% 105%, #8ab0d055 0 6.1rem, transparent 6.2rem),
+    linear-gradient(130deg, #c1d7e9, #a7c4dd);
+}
+
+/* Edit Hero Layout */
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34%;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  min-height: clamp(24.4rem, 44vw, 31rem);
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+/* Edit Hero Label Style */
+
+.hero-label {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: #a7c7e5;
+  color: #084ba8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Edit Hero Heading Text */
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 4.7vw, 4.125rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--blue);
+}
+
+/* Edit Hero Description Style */
+
+.hero-description {
+  max-width: 28rem;
+  margin: 1rem 0 1.25rem;
+  font-size: clamp(1.0625rem, 1.45vw, 1.1875rem);
+  line-height: 1.6;
+}
+
+/* Edit Hero Button Spacing */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* Edit Hero Illustration */
+
+.hero-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(100%, clamp(13rem, 27vw, 19rem));
+  aspect-ratio: 1;
+  border: 1px dashed #2f73bb;
+  border-radius: 50%;
+}
+
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border: 1px solid #5289c6;
+  border-radius: 50%;
+}
+
+.hero-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  background: var(--blue);
+}
+
+.hero-sparkle {
+  font-size: clamp(2.6rem, 5.5vw, 4.25rem);
+  line-height: 1;
+}
+
+.hero-sparkle-small {
+  position: absolute;
+  top: 22%;
+  right: 21%;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Edit Logo Orbit Path and Speed */
+
+.hero-orb-traveler {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 16%;
+  translate: -50% -50%;
+}
+
+@supports (offset-path: shape(from 0 0, line to 100% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-orb-traveler {
+      top: 0;
+      left: 0;
+      translate: none;
+      offset-rotate: 0deg;
+      offset-path: shape(
+        from 87% 8.2%,
+        curve to 71% 51.9% with 104% 8.2% / 96% 30%,
+        curve to 15% 74% with 50% 69% / 32% 74%,
+        curve to 22% 42% with -7% 74% / 3% 58%,
+        curve to 87% 8.2% with 40% 28% / 68% 8.2%,
+        close
+      );
+      animation: hero-logo-orbit 12s linear infinite;
+    }
+  }
+}
+
+@keyframes hero-logo-orbit {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+
+  0%, 65%, 92%, 100% { opacity: 1; }
+  73%, 84% { opacity: 0.3; }
+}
+
+/* Edit Logo Spin Speed */
+
+.hero-orb-logo {
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 0 1px #d9f6ff) drop-shadow(0 0 0.55rem #4fbaff);
+  animation: orbit-logo-spin 4s linear infinite;
+}
+
+.hero-orb-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes orbit-logo-spin {
+  from { transform: perspective(20rem) rotateY(0deg); }
+  to { transform: perspective(20rem) rotateY(360deg); }
+}
+
+/* Edit Orb Logo Shine */
+
+.hero-orb-logo::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(155deg, #d9f7ffbd, transparent 43%),
+    linear-gradient(113deg, transparent 42%, #6ad6ff80 48%, #f3fdffed 50%, #76dfff80 52%, transparent 59%)
+      100% 0 / 270% 100% no-repeat;
+  mask: var(--orb-logo-image) center / contain no-repeat;
+  animation: orbit-logo-shine 5s ease-in-out infinite;
+}
+
+@keyframes orbit-logo-shine {
+  0%, 20% { background-position: 0 0, 100% 0; }
+  55%, 100% { background-position: 0 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb-logo,
+  .hero-orb-logo::after {
+    animation: none;
+  }
+}
+
+/* Edit Mobile Hero */
+
+@media (max-width: 740px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-art {
+    width: 11rem;
+  }
+}
+
