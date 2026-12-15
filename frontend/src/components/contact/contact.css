@@ -1,0 +1,245 @@
+/* Edit Contact Layout */
+
+.contact {
+  padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  background: #d1ddeb;
+}
+
+.contact-inner {
+  width: min(92%, 74rem);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.6vw, 1.65rem);
+  align-items: start;
+}
+
+/* Edit Contact Form Style */
+
+.contact-form,
+.contact-card {
+  border: 1px solid var(--panel-border);
+  border-radius: 0.8rem;
+  background: var(--panel-background);
+  box-shadow: var(--panel-shadow);
+}
+
+.contact-form {
+  padding: clamp(1rem, 2.7vw, 1.75rem);
+}
+
+/* Edit Contact Headings */
+
+.contact-form h3,
+.contact-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.contact-form h3 {
+  margin-bottom: 0.8rem;
+  font-size: 1.5rem;
+}
+
+.contact-field {
+  display: grid;
+  gap: 0.15rem;
+  margin-bottom: 0.65rem;
+}
+
+/* Edit Contact Form Text */
+
+.contact-field label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.contact-field input,
+.contact-field textarea {
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.45rem;
+  background: #d6e3f0;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.contact-field textarea {
+  min-height: 4.8rem;
+  resize: vertical;
+}
+
+/* Edit Message Confirmation Style */
+
+.contact-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.contact-status {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.contact-status[data-state="sent"] {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  color: #17613d;
+  background: #dcefe3;
+  font-weight: 700;
+}
+
+.contact-status[data-state="error"] {
+  color: #922d3e;
+}
+
+/* Edit Contact Cards */
+
+.contact-details {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.contact-card {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.95rem;
+  align-items: start;
+  padding: 1.15rem 1.3rem;
+}
+
+.contact-card h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.15rem;
+}
+
+/* Edit Contact Details Text */
+
+.contact-card a,
+.contact-card p {
+  display: block;
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-card a:hover {
+  text-decoration: underline;
+}
+
+/* Edit Contact WhatsApp Link */
+
+.contact-card .contact-whatsapp-link {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.contact-card-idea {
+  background: #dceaf8;
+}
+
+/* Edit Contact Icons */
+
+.contact-icon {
+  position: relative;
+  display: grid;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  color: #086fff;
+}
+
+.contact-icon-phone {
+  font: 1.45rem/1 "Segoe UI Symbol", sans-serif;
+}
+
+.contact-icon-mail::before {
+  content: "";
+  width: 1.3rem;
+  height: 0.85rem;
+  border: 2px solid currentColor;
+  border-radius: 0.18rem;
+}
+
+.contact-icon-mail::after {
+  position: absolute;
+  top: 0.3rem;
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) skew(-9deg, -9deg);
+}
+
+.contact-icon-idea::before {
+  content: "";
+  width: 0.76rem;
+  height: 0.82rem;
+  border: 2px solid currentColor;
+  border-radius: 50% 50% 40% 40%;
+  transform: translateY(-0.15rem);
+}
+
+.contact-icon-idea::after {
+  position: absolute;
+  bottom: 0.08rem;
+  content: "";
+  width: 0.34rem;
+  height: 0.34rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px;
+  border-radius: 0 0 0.15rem 0.15rem;
+}
+
+/* Edit WhatsApp Button Style */
+
+.whatsapp-button {
+  position: fixed;
+  z-index: 2;
+  inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
+  display: grid;
+  width: 2.85rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #159e52;
+  box-shadow: 0 0.3rem 0.8rem #10214336;
+}
+
+.whatsapp-button:hover {
+  background: #127d43;
+}
+
+.whatsapp-mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+.contact-whatsapp-link .whatsapp-mark,
+.footer-whatsapp-link .whatsapp-mark {
+  color: #09683c;
+}
+
+.whatsapp-button .whatsapp-mark {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+@media (max-width: 670px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}

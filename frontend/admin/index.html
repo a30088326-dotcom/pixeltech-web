@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Pixeltech-IT Admin</title>
+  </head>
+  <body>
+    <main id="admin" class="admin-shell">
+      <a class="admin-site-link" href="/">← Back to Pixeltech-IT</a>
+      <h1>Pixeltech-IT Admin</h1>
+
+      <!-- Edit Admin Sign In -->
+
+      <form id="admin-login" class="admin-card admin-login" hidden>
+        <h2>Admin sign in</h2>
+        <label>Username<input name="username" autocomplete="username" maxlength="120" required /></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" maxlength="256" required /></label>
+        <button class="button button-primary">Sign in</button>
+      </form>
+
+      <!-- Edit Admin Tabs -->
+
+      <section id="admin-dashboard" aria-label="Admin dashboard" hidden>
+        <div class="admin-toolbar">
+          <div class="admin-tabs" aria-label="Dashboard section">
+            <button class="button" type="button" data-view="feedback" aria-pressed="true">Feedback</button>
+            <button class="button" type="button" data-view="messages" aria-pressed="false">Messages</button>
+          </div>
+          <div class="admin-account-actions">
+            <button class="button button-outline" type="button" id="admin-logout">Sign out</button>
+            <button class="button button-outline" type="button" id="admin-reset-toggle" aria-expanded="false" aria-controls="admin-credentials">Reset Username / Password</button>
+          </div>
+        </div>
+
+        <!-- Edit Admin Credential Reset Form -->
+
+        <form id="admin-credentials" class="admin-card admin-login admin-credentials" aria-labelledby="admin-credentials-title" hidden>
+          <h2 id="admin-credentials-title">Reset Username / Password</h2>
+          <label>Current password<input name="currentPassword" type="password" autocomplete="current-password" maxlength="256" required /></label>
+          <label>Username<input name="username" autocomplete="username" maxlength="120" required /></label>
+          <p class="admin-muted" id="admin-password-length">Use up to 6 characters. Leave both new password fields empty to change only your username.</p>
+
+          <!-- Edit New Password Length -->
+
+          <label>New password<input name="newPassword" type="password" autocomplete="new-password" maxlength="6" aria-describedby="admin-password-length" /></label>
+          <label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" maxlength="6" aria-describedby="admin-password-length" /></label>
+          <div class="admin-actions">
+            <button class="button button-primary" type="submit">Save changes</button>
+            <button class="button button-outline" type="button" id="admin-reset-cancel">Cancel</button>
+          </div>
+          <p class="admin-muted" id="admin-credentials-status" role="status"></p>
+        </form>
+
+        <div id="admin-panel" class="admin-panel"></div>
+      </section>
+      <p id="admin-status" role="status">Checking sign-in…</p>
+    </main>
+    <script type="module" src="/src/components/admin/admin.ts"></script>
+  </body>
+</html>

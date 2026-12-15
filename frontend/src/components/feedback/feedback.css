@@ -1,0 +1,245 @@
+/* Edit Feedback Colours */
+
+.feedback {
+  padding-block: clamp(2.65rem, 5.5vw, 4.75rem);
+  background: #aac4dd;
+  text-align: center;
+}
+
+.feedback-inner {
+  width: min(91%, 74rem);
+}
+
+/* Edit Feedback Heading */
+
+.feedback h2 {
+  margin: 0 0 clamp(1.3rem, 3vw, 2.2rem);
+  font-family: var(--font-heading);
+  font-size: clamp(1.875rem, 3.8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+/* Edit Feedback Cards per Slide */
+
+.feedback-track {
+  --feedback-columns: 3;
+  --feedback-gap: clamp(0.8rem, 2vw, 1.35rem);
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--feedback-columns) - 1) * var(--feedback-gap)) / var(--feedback-columns));
+  gap: var(--feedback-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  /* Edit Feedback Swipe */
+
+  overscroll-behavior-x: none;
+}
+
+.feedback-track[data-paged="false"] {
+  justify-content: center;
+}
+
+/* Edit Feedback Card Style */
+
+.feedback-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-width: 0;
+  min-height: 10.75rem;
+  margin: 0;
+  padding: clamp(1rem, 2.2vw, 1.45rem);
+  border: 1px solid #92b2d1;
+  border-top: 3px solid #558ec7;
+  border-radius: 0.8rem;
+  background: var(--panel-background);
+  text-align: left;
+  scroll-snap-align: start;
+}
+
+.feedback-card blockquote {
+  margin: 0;
+  color: var(--navy);
+  font: italic 400 clamp(1.08rem, 1.7vw, 1.35rem)/1.55 Georgia, serif;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Edit Feedback Client Details Style */
+
+.feedback-card figcaption {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #c7d9e9;
+  color: #244c73;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.feedback-card figcaption strong {
+  color: var(--navy);
+  font-size: 1rem;
+}
+
+.feedback-empty {
+  margin: 0;
+  font: italic 400 clamp(1.25rem, 2.4vw, 2rem)/1.5 Georgia, serif;
+}
+
+.feedback-toggle {
+  margin-top: clamp(1.4rem, 3vw, 2.5rem);
+  min-width: 11rem;
+}
+
+/* Edit Feedback Slideshow Controls */
+
+.feedback-controls,
+.feedback-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.feedback-controls {
+  margin-top: 0.85rem;
+  gap: 0.4rem 0.8rem;
+}
+
+.feedback-dots button {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.feedback-dots button::after {
+  content: '';
+  display: block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid #3f6895;
+  border-radius: 99px;
+  background: transparent;
+}
+
+.feedback-dots button[aria-current="true"]::after {
+  width: 1rem;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.feedback-autoplay {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #5b83ab;
+  border-radius: 0.4rem;
+  background: #e3eef8;
+  color: #163858;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.feedback-autoplay:hover {
+  background: #f0f7fd;
+}
+
+.feedback-track:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+@media (max-width: 980px) {
+  .feedback-track {
+    --feedback-columns: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .feedback-track {
+    --feedback-columns: 1;
+  }
+}
+
+.feedback button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Edit Feedback Form Style */
+
+.feedback-form {
+  max-width: 42rem;
+  margin: 1.5rem auto 0;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.85rem;
+  background: var(--panel-background);
+  box-shadow: var(--panel-shadow);
+  text-align: left;
+}
+
+.feedback-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+/* Edit Feedback Form Text */
+
+.feedback-form label {
+  display: grid;
+  gap: 0.28rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.feedback-form :is(input, textarea) {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.45rem;
+  background: #d6e3f0;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.feedback-form textarea {
+  resize: vertical;
+}
+
+.feedback-status {
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+}
+
+.feedback-status:empty {
+  display: none;
+}
+
+.feedback [hidden] {
+  display: none;
+}
+
+@media (max-width: 540px) {
+  .feedback-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

@@ -1,0 +1,110 @@
+
+/* Edit Header Bar */
+
+.site-header {
+  color: #fff;
+  background: var(--navy);
+}
+
+.header-inner {
+  min-height: 3.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Edit Logo Style */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* Edit Header and Footer Logo Size */
+
+.brand-logo {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* Edit Menu Layout */
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.75rem, 3vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Edit Menu Text Style */
+
+.site-nav a {
+  position: relative;
+  display: block;
+  padding-block: 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.site-nav a:hover {
+  color: #a7d3ff;
+}
+
+/* Edit Menu Underline */
+
+.site-nav a[aria-current="location"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.4rem;
+  height: 3px;
+  border-radius: 2px;
+  background: #59afff;
+}
+
+/* Edit Mobile Header and Menu */
+
+@media (max-width: 700px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-block: 0.65rem 0.25rem;
+  }
+
+  .site-nav {
+    width: 100%;
+  }
+
+  .site-nav ul {
+    justify-content: center;
+    gap: 0.15rem clamp(0.3rem, 1.9vw, 0.85rem);
+  }
+
+  .site-nav a {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem clamp(0.15rem, 0.65vw, 0.35rem);
+    font-size: clamp(0.75rem, 3.4vw, 0.94rem);
+    white-space: nowrap;
+  }
+
+  .site-nav a[aria-current="location"]::after {
+    inset-inline: 0.15rem;
+    bottom: 0.2rem;
+  }
+}
+
